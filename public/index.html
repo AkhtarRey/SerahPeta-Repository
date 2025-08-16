@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerahPeta</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-4xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">
+            Playwright Automation Dashboard
+        </h1>
+
+        <!-- Tab Navigation -->
+        <div class="flex justify-center mb-8">
+            <button id="loginTabBtn" class="py-2 px-6 rounded-l-lg transition-all duration-300 bg-blue-600 text-white shadow-md">
+                Login
+            </button>
+            <button id="automationTabBtn" class="py-2 px-6 rounded-r-lg transition-all duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                Automation
+            </button>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-6 text-center">
+                Login to Automation
+            </h2>
+
+            <!-- Login Method Tabs -->
+            <div class="flex justify-center mb-6 border-b border-gray-200">
+                <button id="emailLoginTab" class="py-3 px-6 text-lg font-medium transition-colors duration-300 text-blue-600 border-b-2 border-blue-600">
+                    By Email
+                </button>
+                <button id="nipLoginTab" class="py-3 px-6 text-lg font-medium transition-colors duration-300 text-gray-500 hover:text-blue-500">
+                    By NIP
+                </button>
+                <button id="googleLoginTab" class="py-3 px-6 text-lg font-medium transition-colors duration-300 text-gray-500 hover:text-blue-500">
+                    By Google
+                </button>
+            </div>
+
+            <div id="emailLoginForm" class="space-y-4">
+                <div>
+                    <label for="loginEmail" class="block text-gray-700 text-sm font-bold mb-2">
+                        Email
+                    </label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter your email"
+                    />
+                </div>
+                <div>
+                    <label for="loginPasswordEmail" class="block text-gray-700 text-sm font-bold mb-2">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        id="loginPasswordEmail"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter your password"
+                    />
+                </div>
+                <button
+                    id="loginByEmailBtn"
+                    class="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Login by Email
+                </button>
+            </div>
+
+            <div id="nipLoginForm" class="space-y-4 hidden">
+                <div>
+                    <label for="loginNIP" class="block text-gray-700 text-sm font-bold mb-2">
+                        NIP
+                    </label>
+                    <input
+                        type="text"
+                        id="loginNIP"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter your NIP"
+                    />
+                </div>
+                <div>
+                    <label for="loginPasswordNIP" class="block text-gray-700 text-sm font-bold mb-2">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        id="loginPasswordNIP"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter your password"
+                    />
+                </div>
+                <button
+                    id="loginByNIPBtn"
+                    class="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Login by NIP
+                </button>
+            </div>
+
+            <div id="googleLoginForm" class="flex justify-center hidden">
+                <button
+                    id="loginByGoogleBtn"
+                    class="w-full bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Login by Google
+                </button>
+            </div>
+
+            <div id="loginMessage" class="mt-6 p-4 rounded-xl text-center hidden"></div>
+        </div>
+
+        <!-- Automation Section -->
+        <div id="automationSection" class="hidden">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-6 text-center">
+                Run Automation
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Input Fields -->
+                <div>
+                    <label for="resolusi" class="block text-gray-700 text-sm font-bold mb-2">
+                        Resolusi
+                    </label>
+                    <input
+                        type="text"
+                        id="resolusi"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter resolusi"
+                    />
+                </div>
+                <div>
+                    <label for="akurasi" class="block text-gray-700 text-sm font-bold mb-2">
+                        Akurasi
+                    </label>
+                    <input
+                        type="text"
+                        id="akurasi"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter akurasi"
+                    />
+                </div>
+                <div>
+                    <label for="tahunSurvey" class="block text-gray-700 text-sm font-bold mb-2">
+                        Tahun Survey
+                    </label>
+                    <input
+                        type="text"
+                        id="tahunSurvey"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter tahun survey"
+                    />
+                </div>
+                <div>
+                    <label for="sumberData" class="block text-gray-700 text-sm font-bold mb-2">
+                        Sumber Data
+                    </label>
+                    <select
+                        id="sumberData"
+                        class="shadow border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        <option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label for="nomorHP" class="block text-gray-700 text-sm font-bold mb-2">
+                        Nomor HP
+                    </label>
+                    <input
+                        type="text"
+                        id="nomorHP"
+                        class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter phone number"
+                    />
+                </div>
+            </div>
+
+            <!-- File Upload -->
+            <div class="mb-6">
+                <label for="fileUpload" class="block text-gray-700 text-sm font-bold mb-2">
+                    Select MBTiles/XYZTiles Files
+                </label>
+                <input
+                    type="file"
+                    id="fileUpload"
+                    multiple
+                    class="block w-full text-sm text-gray-500
+                        file:mr-4 file:py-2 file:px-4
+                        file:rounded-xl file:border-0
+                        file:text-sm file:font-semibold
+                        file:bg-blue-50 file:text-blue-700
+                        hover:file:bg-blue-100"
+                />
+                <p id="selectedFilesDisplay" class="mt-2 text-sm text-gray-600 hidden">
+                    Selected Files:
+                </p>
+            </div>
+
+            <!-- Automation Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button
+                    id="runMBTilesBtn"
+                    class="flex-1 bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Run MBTiles Automation
+                </button>
+                <button
+                    id="runXYZTilesBtn"
+                    class="flex-1 bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Run XYZTiles Automation
+                </button>
+            </div>
+
+            <div id="automationMessage" class="mt-6 p-4 rounded-xl text-center hidden"></div>
+
+            <div id="automationResults" class="mt-6 hidden">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4">Detailed Results:</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white rounded-lg shadow-md">
+                        <thead>
+                            <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                                <th class="py-3 px-6 text-left rounded-tl-lg">Filename</th>
+                                <th class="py-3 px-6 text-left">Status</th>
+                                <th class="py-3 px-6 text-left rounded-tr-lg">Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody" class="text-gray-600 text-sm font-light">
+                            <!-- Results will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginTabBtn = document.getElementById('loginTabBtn');
+        const automationTabBtn = document.getElementById('automationTabBtn');
+        const loginSection = document.getElementById('loginSection');
+        const automationSection = document.getElementById('automationSection');
+
+        const emailLoginTab = document.getElementById('emailLoginTab');
+        const nipLoginTab = document.getElementById('nipLoginTab');
+        const googleLoginTab = document.getElementById('googleLoginTab');
+        const emailLoginForm = document.getElementById('emailLoginForm');
+        const nipLoginForm = document.getElementById('nipLoginForm');
+        const googleLoginForm = document.getElementById('googleLoginForm');
+
+        const loginEmailInput = document.getElementById('loginEmail');
+        const loginPasswordEmailInput = document.getElementById('loginPasswordEmail');
+        const loginNIPInput = document.getElementById('loginNIP');
+        const loginPasswordNIPInput = document.getElementById('loginPasswordNIP');
+        const loginMessageDiv = document.getElementById('loginMessage');
+
+        const loginByEmailBtn = document.getElementById('loginByEmailBtn');
+        const loginByNIPBtn = document.getElementById('loginByNIPBtn');
+        const loginByGoogleBtn = document.getElementById('loginByGoogleBtn');
+
+        const resolusiInput = document.getElementById('resolusi');
+        const akurasiInput = document.getElementById('akurasi');
+        const tahunSurveyInput = document.getElementById('tahunSurvey');
+        const sumberDataSelect = document.getElementById('sumberData');
+        const nomorHPInput = document.getElementById('nomorHP');
+        const fileUploadInput = document.getElementById('fileUpload');
+        const selectedFilesDisplay = document.getElementById('selectedFilesDisplay');
+        const automationMessageDiv = document.getElementById('automationMessage');
+        const automationResultsDiv = document.getElementById('automationResults');
+        const resultsTableBody = document.getElementById('resultsTableBody');
+
+        const runMBTilesBtn = document.getElementById('runMBTilesBtn');
+        const runXYZTilesBtn = document.getElementById('runXYZTilesBtn');
+
+        let selectedFiles = []; // To store File objects (which include .path in Electron)
+
+        // --- Utility Functions ---
+
+        // Function to handle API calls with exponential backoff
+        async function callApiWithBackoff(url, options, retries = 5, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429 && i < retries - 1) { // Too many requests
+                            console.warn(`Rate limit hit, retrying in ${delay}ms...`);
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2; // Exponential backoff
+                            continue;
+                        }
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Terjadi kesalahan pada server.');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    console.error(`Attempt ${i + 1} failed: ${error.message}. Retrying...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function showMessage(element, message, isSuccess) {
+            element.classList.remove('hidden');
+            element.innerHTML = message;
+            if (isSuccess) {
+                element.classList.remove('bg-red-100', 'text-red-800');
+                element.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                element.classList.remove('bg-green-100', 'text-green-800');
+                element.classList.add('bg-red-100', 'text-red-800');
+            }
+        }
+
+        function clearMessage(element) {
+            element.classList.add('hidden');
+            element.innerHTML = '';
+        }
+
+        function setLoading(button, isLoading, originalText) {
+            if (isLoading) {
+                button.textContent = 'Processing...';
+                button.disabled = true;
+                button.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                button.textContent = originalText;
+                button.disabled = false;
+                button.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // --- Tab Switching Logic ---
+        function switchTab(activeTab) {
+            if (activeTab === 'login') {
+                loginSection.classList.remove('hidden');
+                automationSection.classList.add('hidden');
+                loginTabBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                loginTabBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                automationTabBtn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                automationTabBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            } else { // activeTab === 'automation'
+                automationSection.classList.remove('hidden');
+                loginSection.classList.add('hidden');
+                automationTabBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                automationTabBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                loginTabBtn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                loginTabBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            }
+            clearMessage(loginMessageDiv);
+            clearMessage(automationMessageDiv);
+            automationResultsDiv.classList.add('hidden');
+        }
+
+        // --- Login Method Switching Logic ---
+        function switchLoginMethod(method) {
+            // Reset styles
+            emailLoginTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            nipLoginTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            googleLoginTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            emailLoginTab.classList.add('text-gray-500', 'hover:text-blue-500');
+            nipLoginTab.classList.add('text-gray-500', 'hover:text-blue-500');
+            googleLoginTab.classList.add('text-gray-500', 'hover:text-blue-500');
+
+            // Hide all forms
+            emailLoginForm.classList.add('hidden');
+            nipLoginForm.classList.add('hidden');
+            googleLoginForm.classList.add('hidden');
+
+            // Show active form and set active style
+            if (method === 'email') {
+                emailLoginForm.classList.remove('hidden');
+                emailLoginTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            } else if (method === 'nip') {
+                nipLoginForm.classList.remove('hidden');
+                nipLoginTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            } else if (method === 'google') {
+                googleLoginForm.classList.remove('hidden');
+                googleLoginTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            }
+            clearMessage(loginMessageDiv);
+        }
+
+        // --- Login Handlers ---
+        async function handleLogin(type) {
+            clearMessage(loginMessageDiv);
+            let endpoint = '';
+            let body = {};
+            let button;
+
+            if (type === 'email') {
+                endpoint = 'loginByEmail';
+                body = { email: loginEmailInput.value, password: loginPasswordEmailInput.value };
+                button = loginByEmailBtn;
+                if (!loginEmailInput.value || !loginPasswordEmailInput.value) {
+                    showMessage(loginMessageDiv, 'Email and password must be filled.', false);
+                    return;
+                }
+            } else if (type === 'nip') {
+                endpoint = 'loginByNIP';
+                body = { NIP: loginNIPInput.value, password: loginPasswordNIPInput.value };
+                button = loginByNIPBtn;
+                if (!loginNIPInput.value || !loginPasswordNIPInput.value) {
+                    showMessage(loginMessageDiv, 'NIP and password must be filled.', false);
+                    return;
+                }
+            } else if (type === 'google') {
+                endpoint = 'loginByGoogle';
+                button = loginByGoogleBtn;
+            }
+
+            setLoading(button, true, button.textContent);
+
+            try {
+                const data = await callApiWithBackoff(`http://localhost:3000/${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                });
+
+                if (data.success) {
+                    showMessage(loginMessageDiv, `✅ ${data.message}${data.sessionId ? `<p class="text-sm mt-2">Session ID: ${data.sessionId}</p>` : ''}`, true);
+                } else {
+                    showMessage(loginMessageDiv, `❌ ${data.message}`, false);
+                }
+            } catch (error) {
+                showMessage(loginMessageDiv, `❌ Error: ${error.message}`, false);
+                console.error('Login error:', error);
+            } finally {
+                setLoading(button, false, button.textContent === 'Processing...' ? 'Login' : button.textContent.replace('Processing...', 'Login')); // Restore original text
+            }
+        }
+
+        // --- File Upload Handler ---
+        function handleFileChange(event) {
+            selectedFiles = Array.from(event.target.files);
+            if (selectedFiles.length > 0) {
+                selectedFilesDisplay.classList.remove('hidden');
+                selectedFilesDisplay.innerHTML = 'Selected Files: ' + selectedFiles.map(file => file.name).join(', ');
+            } else {
+                selectedFilesDisplay.classList.add('hidden');
+                selectedFilesDisplay.innerHTML = '';
+            }
+            // Enable/disable automation buttons based on file selection
+            const disableButtons = selectedFiles.length === 0;
+            runMBTilesBtn.disabled = disableButtons;
+            runXYZTilesBtn.disabled = disableButtons;
+        }
+
+        // --- Automation Handlers ---
+        async function runAutomation(type) {
+            clearMessage(automationMessageDiv);
+            automationResultsDiv.classList.add('hidden');
+            resultsTableBody.innerHTML = ''; // Clear previous results
+
+            if (selectedFiles.length === 0) {
+                showMessage(automationMessageDiv, 'Please select files to upload.', false);
+                return;
+            }
+
+            // In Electron, `file.path` contains the full local file path
+            // This relies on Electron's extended File API. In a pure browser, file.path is undefined.
+            const filePaths = selectedFiles.map(file => file.path);
+
+            const endpoint = type === 'mbtiles' ? 'automationMBTiles' : 'automationXYZTiles';
+            const button = type === 'mbtiles' ? runMBTilesBtn : runXYZTilesBtn;
+
+            setLoading(button, true, button.textContent);
+
+            try {
+                const data = await callApiWithBackoff(`http://localhost:3000/${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        resolusi: resolusiInput.value,
+                        akurasi: akurasiInput.value,
+                        tahunSurvey: tahunSurveyInput.value,
+                        sumberData: sumberDataSelect.value,
+                        nomorHP: nomorHPInput.value,
+                        filePaths: filePaths,
+                    }),
+                });
+
+                if (data.success) {
+                    showMessage(automationMessageDiv, `✅ ${data.message}<div class="mt-2 text-sm"><p>Total files: ${data.summary.total}</p><p>Successful: ${data.summary.success}</p><p>Failed: ${data.summary.error}</p></div>`, true);
+                    displayAutomationResults(data.results);
+                } else {
+                    showMessage(automationMessageDiv, `❌ ${data.message}`, false);
+                }
+            } catch (error) {
+                showMessage(automationMessageDiv, `❌ Error: ${error.message}`, false);
+                console.error('Automation error:', error);
+            } finally {
+                setLoading(button, false, button.textContent.replace('Processing...', type === 'mbtiles' ? 'Run MBTiles Automation' : 'Run XYZTiles Automation')); // Restore original text
+            }
+        }
+
+        function displayAutomationResults(results) {
+            if (results && results.length > 0) {
+                automationResultsDiv.classList.remove('hidden');
+                resultsTableBody.innerHTML = ''; // Clear existing rows
+                results.forEach(result => {
+                    const row = resultsTableBody.insertRow();
+                    const filenameCell = row.insertCell();
+                    const statusCell = row.insertCell();
+                    const messageCell = row.insertCell();
+
+                    filenameCell.textContent = result.filename;
+                    statusCell.innerHTML = `<span class="py-1 px-3 rounded-full text-xs font-semibold ${
+                        result.status === 'success' ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'
+                    }">${result.status}</span>`;
+                    messageCell.textContent = result.message;
+
+                    filenameCell.classList.add('py-3', 'px-6', 'text-left', 'whitespace-nowrap');
+                    statusCell.classList.add('py-3', 'px-6', 'text-left');
+                    messageCell.classList.add('py-3', 'px-6', 'text-left');
+                });
+            } else {
+                automationResultsDiv.classList.add('hidden');
+            }
+        }
+
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial state: Login tab active
+            switchTab('login');
+            switchLoginMethod('email'); // Default login method
+
+            // Tab navigation
+            loginTabBtn.addEventListener('click', () => switchTab('login'));
+            automationTabBtn.addEventListener('click', () => switchTab('automation'));
+
+            // Login method tabs
+            emailLoginTab.addEventListener('click', () => switchLoginMethod('email'));
+            nipLoginTab.addEventListener('click', () => switchLoginMethod('nip'));
+            googleLoginTab.addEventListener('click', () => switchLoginMethod('google'));
+
+            // Login buttons
+            loginByEmailBtn.addEventListener('click', () => handleLogin('email'));
+            loginByNIPBtn.addEventListener('click', () => handleLogin('nip'));
+            loginByGoogleBtn.addEventListener('click', () => handleLogin('google'));
+
+            // File upload
+            fileUploadInput.addEventListener('change', handleFileChange);
+
+            // Automation buttons
+            runMBTilesBtn.addEventListener('click', () => runAutomation('mbtiles'));
+            runXYZTilesBtn.addEventListener('click', () => runAutomation('xyztiles'));
+
+            // Initially disable automation buttons if no files selected
+            runMBTilesBtn.disabled = true;
+            runXYZTilesBtn.disabled = true;
+        });
+
+    </script>
+</body>
+</html>
