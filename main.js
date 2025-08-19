@@ -1,3 +1,4 @@
+// main.js
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 // Impor server Express Anda
@@ -9,8 +10,8 @@ function createWindow() {
     height: 800, // Tinggi jendela aplikasi
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'), // File preload untuk komunikasi IPC (opsional)
-      nodeIntegration: true, // Hati-hati dengan ini, lebih baik pakai preload
-      contextIsolation: false // Hati-hati dengan ini, lebih baik pakai preload
+      nodeIntegration: true, // Hati-hati dengan ini, lebih baik pakai contextBridge
+      contextIsolation: false // Hati-hati dengan ini, lebih baik pakai contextBridge
     }
   });
 
