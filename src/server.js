@@ -315,8 +315,16 @@ app.post('/automationXYZTiles', async (req, res) => {
                 await globalPage.click('xpath=/html/body/div[1]/aside/div/nav/ul/li[4]/a');
 
                 // Klik button Mbtiles Peta Foto Drone
-                await globalPage.click('xpath=/html/body/div/form/a/input');
-                await globalPage.click('xpath=/html/body/div/form/input[4]');
+                // await globalPage.click('xpath=/html/body/div/form/a/input');
+                // await globalPage.click('xpath=/html/body/div/form/input[4]');
+
+                const iframe1 = globalPage.frameLocator('iframe');
+                const button1 = iframe1.locator('input[value="XYZ DTM"]');
+                await button1.click();
+                const iframe2 = globalPage.frameLocator('iframe');
+                const button2 = iframe2.locator('input[value="Pilih File XYZ-DTM"]');
+                await button2.click();
+
 
                 // Tunggu file input muncul
                 await globalPage.waitForSelector('input[type="file"]', { timeout: 15000 });
@@ -341,7 +349,7 @@ app.post('/automationXYZTiles', async (req, res) => {
                 await globalPage.fill('xpath=//*[@id="f15"]/div[8]/input', nomorHP);
 
                 // Klik button untuk lanjut
-                await globalPage.click('xpath=//*[@id="mslink2"]');
+                // await globalPage.click('xpath=//*[@id="mslink2"]');
 
                 await globalPage.getByText('upload', { exact: true }).click();
 
